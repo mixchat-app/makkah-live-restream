@@ -12,9 +12,10 @@ RUN apt-get update \
         ffmpeg \
         ca-certificates \
         curl \
+                python3 \
     && rm -rf /var/lib/apt/lists/*
 
-# yt-dlp standalone binary (bundles its own Python, no pip needed).
+# yt-dlp (needs python3, installed above).
 RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
         -o /usr/local/bin/yt-dlp \
     && chmod +x /usr/local/bin/yt-dlp
