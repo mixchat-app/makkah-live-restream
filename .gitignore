@@ -1,0 +1,4 @@
+# Secrets and runtime junk — never commit these.
+.env
+*.log
+restream.lock
