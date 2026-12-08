@@ -134,18 +134,18 @@ run_once() {
 
     if [ -n "$AUDIO_URL" ]; then
         # shellcheck disable=SC2086 — CODEC_ARGS is meant to word-split
-        $FFMPEG -hide_banner -loglevel warning \
+        $FFMPEG -hide_banner -loglevel info \
             -reconnect 1 -reconnect_at_eof 1 -reconnect_streamed 1 \
-            -reconnect_delay_max 10 \
+            -reconnect_delay_max 10 -rw_timeout 15000000 \
             -i "$VIDEO_URL" -i "$AUDIO_URL" \
             -map 0:v:0 -map 1:a:0 $CODEC_ARGS \
             -f flv "$DEST" &
     else
         # single combined URL (audio+video in one stream)
         # shellcheck disable=SC2086 — CODEC_ARGS is meant to word-split
-        $FFMPEG -hide_banner -loglevel warning \
+        $FFMPEG -hide_banner -loglevel info \
             -reconnect 1 -reconnect_at_eof 1 -reconnect_streamed 1 \
-            -reconnect_delay_max 10 \
+            -reconnect_delay_max 10 -rw_timeout 15000000 \
             -i "$VIDEO_URL" \
             -map 0:v:0 -map 0:a:0 $CODEC_ARGS \
             -f flv "$DEST" &
